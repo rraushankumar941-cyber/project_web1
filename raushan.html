@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Semantic Web Page</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent-start:#4b7be6;
+      --accent-end:#6fb1ff;
+      --muted:#7a8796;
+      --footer:#222831;
+      --radius:14px;
+      --container-w:900px;
+      font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #e9eef8 0%, #f4f7fb 40%);
+      color:#223;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    .page {
+      width:100%;
+      max-width:var(--container-w);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 12px 30px rgba(2,12,30,0.12);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Hero / header */
+    header.site-hero{
+      background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+      color:#fff;
+      padding:44px 28px;
+      text-align:center;
+      border-bottom-left-radius:calc(var(--radius) * 0.6);
+      border-bottom-right-radius:calc(var(--radius) * 0.6);
+      position:relative;
+    }
+    header.site-hero h1{
+      margin:0;
+      font-family: "Montserrat", "Segoe UI", Arial;
+      font-size:34px;
+      letter-spacing:0.6px;
+      text-shadow:0 2px 6px rgba(0,0,0,0.08);
+    }
+    header.site-hero p.lead{
+      margin:8px 0 0;
+      font-size:14px;
+      opacity:0.95;
+      font-weight:600;
+    }
+
+    /* Secondary nav */
+    nav.primary {
+      display:flex;
+      justify-content:center;
+      gap:26px;
+      padding:16px 8px;
+      background:transparent;
+    }
+    nav.primary a{
+      text-decoration:none;
+      color:rgba(255,255,255,0.95);
+      font-weight:600;
+      font-size:14px;
+      opacity:0.95;
+    }
+    nav.primary a:hover{opacity:1;text-decoration:underline}
+
+    main{
+      padding:36px 48px;
+      display:flex;
+      gap:48px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    /* Left column (navigation list) */
+    .aside {
+      width:260px;
+      min-width:200px;
+    }
+    .aside h2{
+      margin:0 0 12px;
+      color:#3b4856;
+      font-size:18px;
+      font-weight:700;
+      font-family: "Montserrat";
+    }
+    .aside p.small{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .quick-links{
+      margin:0;
+      padding-left:18px;
+      color:#2d3a45;
+      font-size:15px;
+    }
+    .quick-links li{
+      margin:10px 0;
+      line-height:1.5;
+    }
+    .quick-links a{text-decoration:underline;color:#2b3b4c}
+
+    /* Right/main content */
+    .content{
+      flex:1 1 500px;
+      min-width:280px;
+    }
+    .content h2{
+      margin-top:0;
+      font-size:18px;
+      font-family: "Montserrat";
+      color:#3b4856;
+    }
+    .content p{
+      color:var(--muted);
+      line-height:1.6;
+      margin:8px 0 18px;
+    }
+
+    /* Footer */
+    footer.site-footer{
+      margin-top:auto;
+      background:#111827;
+      color:#d7dbe0;
+      text-align:center;
+      padding:22px;
+      font-size:14px;
+      border-top-left-radius:calc(var(--radius) * 0.3);
+      border-top-right-radius:calc(var(--radius) * 0.3);
+    }
+    footer.site-footer .inner{
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    /* Small screen adjustments */
+    @media (max-width:800px){
+      main{padding:24px}
+      .aside{width:100%;order:2}
+      .content{order:1}
+      header.site-hero{padding:36px 18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page" role="document">
+    <header class="site-hero" role="banner">
+      <h1>My Semantic Web Page</h1>
+      <p class="lead">Using modern HTML5 structure</p>
+
+      <nav class="primary" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main role="main" aria-labelledby="main-heading">
+      <aside class="aside" aria-labelledby="nav-heading">
+        <h2 id="nav-heading">Navigation</h2>
+        <p class="small">This section provides quick links and important navigation options throughout the website.</p>
+
+        <ul class="quick-links" role="list">
+          <li><a href="#latest">Latest Posts</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </aside>
+
+      <section class="content" id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About Us</h2>
+        <p>We are a team of web developers passionate about creating clean, accessible, and semantic web experiences. Our goal is to make the web simpler and more user-friendly for everyone.</p>
+
+        <h3 id="services" style="font-size:15px;margin-top:20px;font-weight:700">What we do</h3>
+        <p>Design and build responsive websites, improve accessibility, and teach best HTML & CSS practices to teams and individuals.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="inner">© 2025 My Website | All Rights Reserved</div>
+    </footer>
+  </div>
+</body>
+</html>
